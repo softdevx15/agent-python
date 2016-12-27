@@ -22,7 +22,7 @@ public enum FileQuery {
   FILENAME {
     @Override
     public String identifier() {
-      return "filename";
+      return "file";
     }
   };
   

@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -39,7 +40,13 @@ public class KeyspaceAction extends AbstractAction {
     cmd.add("--keyspace");
     List<String> arguments = Utils.splitArguments(clientStatus.getTask().getAttackCmd() + " " + clientStatus.getTask().getCmdPars());
     for(String a: arguments){
-      if(!a.equals("#HL#")){
+      if(a.equals("#HL#")){
+        //ignore, as this argument shouldn't be in command line on benchmark
+      }
+      else if(Arrays.asList(clientStatus.getTask().getFiles()).contains(a)){
+        cmd.add("files/" + a);
+      }
+      else{
         cmd.add(a);
       }
     }

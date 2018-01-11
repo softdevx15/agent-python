@@ -32,6 +32,7 @@ while ($RUNNING) {
   }
   else if (!$UPDATECHECK) {
     checkForUpdate();
+    sleep(5);
     continue;
   }
   else if (!$LOGGEDIN) {
